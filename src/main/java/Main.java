@@ -1,46 +1,34 @@
-import database.DatabaseHelper;
-import ui.LoginFrame;
-
-import javax.swing.*;
-import java.sql.Connection;
-import java.sql.SQLException;
+import java.util.Scanner;
 
 /**
- * Main application entry point for the Online Reservation System.
+ * Entry point for the Number Guessing Game console application.
+ * Manages the main game loop, shared Scanner instance, round counter, and ScoreTracker.
  */
 public class Main {
     public static void main(String[] args) {
-        // 1. Initialize SQLite Database Schema
+        System.out.println("=========================================");
+        System.out.println("      WELCOME TO THE NUMBER GUESSING GAME");
+        System.out.println("=========================================");
+        
+        Scanner scanner = new Scanner(System.in);
+        ScoreTracker tracker = new ScoreTracker();
+        Game game = new Game();
+        int roundCounter = 1;
+
         try {
-            System.out.println("Initializing database connection...");
-            try (Connection conn = DatabaseHelper.getConnection()) {
-                if (conn != null) {
-                    System.out.println("Database loaded successfully at: " + conn.getMetaData().getURL());
-                }
+            boolean playAgain = true;
+            while (playAgain) {
+                game.playRound(scanner, tracker, roundCounter);
+                roundCounter++;
+                
+                playAgain = InputHelper.readPlayAgain(scanner);
             }
-        } catch (SQLException e) {
-            System.err.println("Critical Error: Could not connect to database on startup.");
-            e.printStackTrace();
-            
-            // Show critical error dialog and exit if database cannot be initialized
-            JOptionPane.showMessageDialog(null,
-                    "Unable to initialize database: " + e.getMessage() + "\nThe application will now close.",
-                    "Database Error",
-                    JOptionPane.ERROR_MESSAGE);
-            System.exit(1);
+        } finally {
+            // Close Scanner before program termination to prevent resource leaks
+            scanner.close();
+            // Display final score summary on exit
+            tracker.printSummary();
+            System.out.println("Thank you for playing! Goodbye.");
         }
-
-        // 2. Set System Look & Feel for a cleaner, modern look
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            System.err.println("Could not set system Look & Feel. Falling back to default.");
-        }
-
-        // 3. Launch Login screen on the Event Dispatch Thread (EDT)
-        SwingUtilities.invokeLater(() -> {
-            LoginFrame loginFrame = new LoginFrame();
-            loginFrame.setVisible(true);
-        });
     }
 }

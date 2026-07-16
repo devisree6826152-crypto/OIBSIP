@@ -1,6 +1,9 @@
 ui\LoginFrame$4.class
 ui\CancellationFrame.class
+ScoreTracker.class
+Difficulty.class
 dao\ReservationDAO.class
+ScoreTracker$RoundResult.class
 ui\DashboardFrame$3.class
 database\DatabaseHelper.class
 ui\CancellationFrame$2.class
@@ -11,7 +14,9 @@ ui\LoginFrame$1.class
 dao\ReservationDAOImpl.class
 ui\DashboardFrame.class
 ui\LoginFrame.class
+InputHelper.class
 ui\DashboardFrame$2.class
+Game.class
 model\Reservation.class
 ui\LoginFrame$3.class
 ui\LoginFrame$2.class
